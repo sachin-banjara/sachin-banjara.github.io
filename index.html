@@ -2517,6 +2517,9 @@
     <symbol id="i-menu" viewBox="0 0 24 24">
       <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
     </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
     <symbol id="i-check" viewBox="0 0 24 24">
       <path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
         stroke-linejoin="round" />
@@ -3445,12 +3448,18 @@
 
       /* ---------- Mobile menu ---------- */
       var menuBtn = $('#menu-btn'), menu = $('#mobile-menu');
-      menuBtn.addEventListener('click', function () {
-        var open = menu.classList.toggle('hidden') === false;
+      var menuIcon = menuBtn.querySelector('use');
+      function setMenu(open) {
+        menu.classList.toggle('hidden', !open);
         menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menuIcon.setAttribute('href', open ? '#i-close' : '#i-menu');
+      }
+      menuBtn.addEventListener('click', function () {
+        setMenu(menu.classList.contains('hidden'));
       });
       $$('#mobile-menu a').forEach(function (a) {
-        a.addEventListener('click', function () { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); });
+        a.addEventListener('click', function () { setMenu(false); });
       });
 
       /* ---------- Typing effect ---------- */
