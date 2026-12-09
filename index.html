@@ -3764,13 +3764,55 @@
         input.setAttribute('aria-invalid', msg ? 'true' : 'false');
         return !msg;
       }
-      var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      // Email check, step 1: strict format. Step 2 (on submit): common typos. Step 3 (on submit): the domain must really receive mail (DNS lookup).
+      var EMAIL_RE = /^[A-Za-z0-9._%+'-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
+      function emailFormatOk(v) {
+        if (v.length > 254 || !EMAIL_RE.test(v) || v.indexOf('..') > -1) return false;
+        var local = v.split('@')[0];
+        return local.length <= 64 && local.charAt(0) !== '.' && local.charAt(local.length - 1) !== '.';
+      }
+      var EMAIL_TYPOS = {
+        'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmil.com': 'gmail.com', 'gnail.com': 'gmail.com',
+        'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmaill.com': 'gmail.com',
+        'yahooo.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'yahoo.co': 'yahoo.com',
+        'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com'
+      };
+      // Asks a public DNS service (Cloudflare) whether the domain has mail servers. If the lookup itself fails
+      // (offline, blocked, slow) we let the message through, so a real visitor is never blocked by our check.
+      function domainCanReceiveMail(domain) {
+        return new Promise(function (resolve) {
+          if (!('fetch' in window)) { resolve(true); return; }
+          var ctrl = ('AbortController' in window) ? new AbortController() : null;
+          var done = false;
+          function finish(v) { if (!done) { done = true; clearTimeout(timer); resolve(v); } }
+          var timer = setTimeout(function () { if (ctrl) ctrl.abort(); finish(true); }, 4000);
+          function ask(type) {
+            return fetch('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(domain) + '&type=' + type,
+              { headers: { 'accept': 'application/dns-json' }, signal: ctrl ? ctrl.signal : undefined })
+              .then(function (r) { return r.json(); });
+          }
+          ask('MX').then(function (d) {
+            if (d.Status === 3) return false;                                   // domain does not exist
+            var mx = (d.Answer || []).filter(function (a) { return a.type === 15; });
+            if (mx.length) return mx.some(function (a) { return String(a.data).replace(/^\d+\s+/, '') !== '.'; });  // "0 ." = domain accepts no mail
+            return ask('A').then(function (a) { return a.Status === 0 && !!(a.Answer && a.Answer.length); });      // no MX: mail may go to the A record
+          }).then(finish, function () { finish(true); });
+        });
+      }
+      // Resolves with an error message, or '' when the email looks fine.
+      function checkEmail(email) {
+        var domain = email.split('@')[1].toLowerCase();
+        if (EMAIL_TYPOS[domain]) return Promise.resolve('Did you mean ' + email.split('@')[0] + '@' + EMAIL_TYPOS[domain] + ' ?');
+        return domainCanReceiveMail(domain).then(function (ok) {
+          return ok ? '' : 'This email domain (' + domain + ') does not seem to receive mail. Please check the spelling.';
+        });
+      }
       function validate() {
         var name = form.name.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
         var letters = msg.replace(/\s+/g, '').length;   // spaces do not count towards the 10 characters
         var ok = true;
         ok = setErr('name', !name ? 'Name is required.' : (name.length < 2 ? 'Please enter your full name.' : '')) && ok;
-        ok = setErr('email', !email ? 'Email is required.' : (!EMAIL_RE.test(email) ? 'Please enter a valid email address.' : '')) && ok;
+        ok = setErr('email', !email ? 'Email is required.' : (!emailFormatOk(email) ? 'Please enter a valid email address.' : '')) && ok;
         ok = setErr('msg', !msg ? 'Message is required.' : (letters < 10 ? 'Please write at least 10 characters (you have ' + letters + ').' :
           (msg.length > MAX ? 'Please keep your message within ' + MAX + ' characters.' : ''))) && ok;
         return ok;
@@ -3784,6 +3826,14 @@
         e.preventDefault();
         if (form._honey.value) return; // bot caught by the honeypot
         if (!validate()) { var bad = form.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
+        var btn = $('#f-submit');
+        btn.disabled = true; showStatus('Checking your email…', false);
+        checkEmail(form.email.value.trim()).then(function (problem) {
+          if (problem) { btn.disabled = false; statusEl.classList.add('hidden'); setErr('email', problem); form.email.focus(); return; }
+          sendForm();
+        });
+      });
+      function sendForm() {
         var submit = $('#f-submit');
         var name = form.name.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
         var subject = 'New portfolio message from ' + name;
@@ -3817,7 +3867,7 @@
             showStatus("Couldn't send your message right now (check your connection). You can email me directly instead.", true, subject, fallbackBody);
             submit.disabled = false;
           });
-      });
+      }
       function showSuccess(text) {
         track('form_submit');
         $('#f-success-text').textContent = text;
