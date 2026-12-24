@@ -3021,7 +3021,7 @@
           </svg></a>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
         <!-- Project 1 -->
         <article class="reveal card card-hover flex flex-col p-6">
           <h3 class="font-display text-xl font-semibold">ABC Store — Annual Sales Report</h3>
@@ -3128,6 +3128,40 @@
           </div>
         </article>
         <!-- Project 4 -->
+        <article class="reveal card card-hover flex flex-col p-6">
+          <h3 class="font-display text-xl font-semibold">Domino's Pizza Sales Data</h3>
+          <dl class="mt-4 space-y-2 text-sm text-muted">
+            <div>
+              <dt class="inline font-semibold text-ink">Problem: </dt>
+              <dd class="inline">Raw order-level pizza sales data had to answer questions on peak hours, best sellers,
+                categories and sizes.</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-ink">Solution: </dt>
+              <dd class="inline">Cleaned the data in Power Query, added helper columns, built DAX measures and pivot
+                charts, and combined them into one dashboard with KPI cards and slicers.</dd>
+            </div>
+            <div>
+              <dt class="inline font-semibold text-ink">Result: </dt>
+              <dd class="inline">Orders peak between 12 and 2 PM, Classic is the top category and the average order
+                value is about ₹1,149.</dd>
+            </div>
+          </dl>
+          <div class="mt-4 flex flex-wrap gap-2 text-xs"><span
+              class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Power Query</span><span
+              class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">KPI cards</span><span
+              class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Slicers</span><span
+              class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">DAX measures</span></div>
+          <div class="mt-auto flex flex-wrap gap-2.5 pt-6">
+            <a href="https://github.com/sachin-banjara/dominos-pizza-sales-data" target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-ink transition hover:brightness-110">View
+              details</a>
+            <button type="button" data-preview="dominos"
+              class="inline-flex items-center rounded-full border border-brand px-4 py-2 text-sm font-semibold text-brand transition hover:bg-brandsoft">Dashboard
+              preview</button>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -3687,11 +3721,11 @@
           alt: RAW + 'hospital-emergency-room-data/main/dashboard-preview-image.png',
           repo: 'https://github.com/sachin-banjara/hospital-emergency-room-data'
         },
-        coffee: {
-          title: 'Coffee Shop Sales Dashboard',
-          img: 'assets/dashboards/coffee-shop.webp',
-          alt: RAW + 'coffee-shop-sales-data/main/dashboard-image.png',
-          repo: 'https://github.com/sachin-banjara/coffee-shop-sales-data'
+        dominos: {
+          title: 'Domino\'s Pizza Sales Dashboard',
+          img: 'assets/dashboards/dominos.webp',
+          alt: RAW + 'dominos-pizza-sales-data/main/dashboard-image.PNG',
+          repo: 'https://github.com/sachin-banjara/dominos-pizza-sales-data'
         }
       };
       var dlg = $('#preview-dialog'), pvTitle = $('#pv-title'), pvBody = $('#pv-body'), pvImg = $('#pv-img'),
