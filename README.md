@@ -20,6 +20,8 @@ A fast, single-page portfolio that presents my experience, skills, projects and 
 - ABC Store Sales Data: https://github.com/sachin-banjara/abc-store-sales-data
 - Hospital Emergency Room Data: https://github.com/sachin-banjara/hospital-emergency-room-data
 - Coffee Shop Sales Data: https://github.com/sachin-banjara/coffee-shop-sales-data
+- Domino's Pizza Sales Data: https://github.com/sachin-banjara/dominos-pizza-sales-data
+
 
 ## Built with
 
@@ -44,6 +46,8 @@ assets/
     abc-store.webp
     hospital-er.webp
     coffee-shop.webp
+    dominos-pizza
+
 ```
 
 Keep `index.html` and the `assets` folder together.
