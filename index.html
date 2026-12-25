@@ -3027,22 +3027,22 @@
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
         <!-- Project 1 -->
         <article class="reveal card card-hover flex flex-col p-6">
-          <h3 class="font-display text-xl font-semibold">ABC Store — Annual Sales Report</h3>
+          <h3 class="font-display text-xl font-semibold">ABC Store Sales Dashboard</h3>
           <dl class="mt-4 space-y-2 text-sm text-muted">
             <div>
               <dt class="inline font-semibold text-ink">Problem: </dt>
-              <dd class="inline">Before planning next year's growth, ABC Store needed a clear picture of how 2022 went:
-                channels, products, customers and lost orders.</dd>
+              <dd class="inline">Sales data from several online channels had inconsistent gender and quantity values,
+                with no single view of who was buying, where and through which channel.</dd>
             </div>
             <div>
               <dt class="inline font-semibold text-ink">Solution: </dt>
-              <dd class="inline">Cleaned 31,047 order lines with Power Query and built one interactive Excel dashboard
-                with PivotTables and slicers.</dd>
+              <dd class="inline">Cleaned 31,047 order lines in Power Query and built
+                an interactive Excel dashboard with PivotTables, PivotCharts and slicers.</dd>
             </div>
             <div>
               <dt class="inline font-semibold text-ink">Result: </dt>
-              <dd class="inline">₹2.12 Cr in sales across 28,471 orders, with channel, state, gender and age-group
-                splits and a 92.3% delivered rate.</dd>
+              <dd class="inline">Tracked about ₹2.12 Cr in sales across 28,471 orders. Women contributed 64% of sales,
+                and Amazon, Myntra and Flipkart brought in about 80% of order lines.</dd>
             </div>
           </dl>
           <div class="mt-4 flex flex-wrap gap-2 text-xs"><span
@@ -3066,25 +3066,26 @@
           <dl class="mt-4 space-y-2 text-sm text-muted">
             <div>
               <dt class="inline font-semibold text-ink">Problem: </dt>
-              <dd class="inline">Emergency room activity needed one monthly view of patient volume, waiting time and
-                satisfaction instead of raw rows.</dd>
+              <dd class="inline">Emergency room activity was spread across 9,216 patient records,
+                making it hard to monitor patient volume, waiting time and referrals.</dd>
             </div>
             <div>
               <dt class="inline font-semibold text-ink">Solution: </dt>
-              <dd class="inline">An Excel dashboard built with COUNTIFS and AVERAGEIFS formulas, pivot charts,
-                sparklines and Month/Year slicers.</dd>
+              <dd class="inline">Cleaned the data in Power Query, modelled it in Power Pivot
+                and built a one-screen dashboard with year and month filters.</dd>
             </div>
             <div>
               <dt class="inline font-semibold text-ink">Result: </dt>
-              <dd class="inline">One screen showing admissions, age groups, patients seen within 30 minutes, gender
-                split and top department referrals.</dd>
+              <dd class="inline">Showed that only 40.7% of patients were seen within 30 minutes, with an average wait of
+                about 35 minutes,
+                highlighting timeliness as the key area to improve.</dd>
             </div>
           </dl>
           <div class="mt-4 flex flex-wrap gap-2 text-xs"><span
               class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Excel</span><span
               class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Pivot Charts</span><span
               class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Slicers</span><span
-              class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Sparklines</span></div>
+              class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Pivot Table</span></div>
           <div class="mt-auto flex flex-wrap gap-2.5 pt-6">
             <a href="https://github.com/sachin-banjara/hospital-emergency-room-data" target="_blank"
               rel="noopener noreferrer"
@@ -3107,20 +3108,20 @@
             </div>
             <div>
               <dt class="inline font-semibold text-ink">Solution: </dt>
-              <dd class="inline">Cleaned the data, added helper columns, built pivot tables and charts, and combined
-                them into one dashboard with KPI cards and slicers.</dd>
+              <dd class="inline">Prepared 149,116 transactions in Power Query and built
+                an Excel dashboard with KPI cards, charts and month and day slicers.</dd>
             </div>
             <div>
               <dt class="inline font-semibold text-ink">Result: </dt>
-              <dd class="inline">Most orders fall between 8 and 11 AM, Coffee is the top category and the average bill
-                is about $4.72 per person.</dd>
+              <dd class="inline">Found that 8 to 11 AM is the busiest period, Coffee is the top category
+                (38.6% of sales) and monthly sales roughly doubled from January to June.</dd>
             </div>
           </dl>
           <div class="mt-4 flex flex-wrap gap-2 text-xs"><span
               class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Excel</span><span
               class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Pivot Charts</span><span
               class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Slicers</span><span
-              class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Formulas</span></div>
+              class="rounded-full bg-brandsoft px-2.5 py-1 text-brand">Power Query</span></div>
           <div class="mt-auto flex flex-wrap gap-2.5 pt-6">
             <a href="https://github.com/sachin-banjara/coffee-shop-sales-data" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center rounded-full bg-brand px-4 py-2 text-sm font-semibold text-brand-ink transition hover:brightness-110">View
@@ -3132,7 +3133,7 @@
         </article>
         <!-- Project 4 -->
         <article class="reveal card card-hover flex flex-col p-6">
-          <h3 class="font-display text-xl font-semibold">Domino's Pizza Sales Data</h3>
+          <h3 class="font-display text-xl font-semibold">Domino's Pizza Sales Dashboard</h3>
           <dl class="mt-4 space-y-2 text-sm text-muted">
             <div>
               <dt class="inline font-semibold text-ink">Problem: </dt>
@@ -3141,13 +3142,13 @@
             </div>
             <div>
               <dt class="inline font-semibold text-ink">Solution: </dt>
-              <dd class="inline">Cleaned the data in Power Query, added helper columns, built DAX measures and pivot
-                charts, and combined them into one dashboard with KPI cards and slicers.</dd>
+              <dd class="inline">Cleaned 48,620 order lines in Power Query,
+                created DAX measures and built a dashboard with KPI cards and slicers.</dd>
             </div>
             <div>
               <dt class="inline font-semibold text-ink">Result: </dt>
-              <dd class="inline">Orders peak between 12 and 2 PM, Classic is the top category and the average order
-                value is about ₹1,149.</dd>
+              <dd class="inline">Analysed ₹2.45 Cr in sales from 21,350 orders, with a lunch peak from 12 to 2 PM,
+                Classic as the top category and an average order value of ₹1,149.</dd>
             </div>
           </dl>
           <div class="mt-4 flex flex-wrap gap-2 text-xs"><span
@@ -3714,26 +3715,26 @@
       var PREVIEWS = {
         abc: {
           title: 'ABC Store: Annual Sales Dashboard',
-          img: 'assets/dashboards/abc-store.webp',
-          alt: RAW + 'abc-store-sales-data/main/dashboard-image.png',
+          img: 'assets/dashboards/abc-store-dashboard.webp',
+          alt: RAW + 'abc-store-sales-data/main/abc-store-dashboard.png',
           repo: 'https://github.com/sachin-banjara/abc-store-sales-data'
         },
         hospital: {
           title: 'Hospital Emergency Room Dashboard',
-          img: 'assets/dashboards/hospital-er.webp',
-          alt: RAW + 'hospital-emergency-room-data/main/dashboard-preview-image.png',
+          img: 'assets/dashboards/hospital-er-dashboard.webp',
+          alt: RAW + 'hospital-emergency-room-data/main/hospital-er-dashboard.png',
           repo: 'https://github.com/sachin-banjara/hospital-emergency-room-data'
         },
         coffee: {
           title: 'Coffee Shop Sales Dashboard',
-          img: 'assets/dashboards/coffee-shop.webp',
-          alt: RAW + 'coffee-shop-sales-data/main/dashboard-image.png',
+          img: 'assets/dashboards/coffee-shop-dashboard.webp',
+          alt: RAW + 'coffee-shop-sales-data/main/coffee-shop-dashboard.png',
           repo: 'https://github.com/sachin-banjara/coffee-shop-sales-data'
         },
         dominos: {
           title: 'Domino\'s Pizza Sales Dashboard',
-          img: 'assets/dashboards/dominos-pizza.webp',
-          alt: RAW + 'dominos-pizza-sales-data/main/dashboard-image.PNG',
+          img: 'assets/dashboards/dominos-pizza-dashboard.webp',
+          alt: RAW + 'dominos-pizza-sales-data/main/dominos-pizza-dashboard.png',
           repo: 'https://github.com/sachin-banjara/dominos-pizza-sales-data'
         }
       };

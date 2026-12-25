@@ -9,7 +9,7 @@ Personal portfolio website of **Sachin Banjara**, Data Specialist / MIS Coordina
 A fast, single-page portfolio that presents my experience, skills, projects and education, with a contact form and a downloadable resume.
 
 - Sections: Hero, Impact Stats, About, Experience, Skills, Data Cleaning demo, Projects, Education, Contact
-- Dark mode by default, with a light/dark toggle that remembers the visitor's choice
+- Light mode by default, with a light/dark (Press D) toggle that remembers the visitor's choice
 - Fully responsive (mobile, tablet, desktop)
 - Dashboard previews for each project
 - Working contact form with validation (name, email and message are required; message is 10 to 1000 characters)
@@ -17,10 +17,10 @@ A fast, single-page portfolio that presents my experience, skills, projects and 
 
 ## Projects shown on the site
 
-- ABC Store Sales Data: https://github.com/sachin-banjara/abc-store-sales-data
-- Hospital Emergency Room Data: https://github.com/sachin-banjara/hospital-emergency-room-data
-- Coffee Shop Sales Data: https://github.com/sachin-banjara/coffee-shop-sales-data
 - Domino's Pizza Sales Data: https://github.com/sachin-banjara/dominos-pizza-sales-data
+- ABC Store Sales Data: https://github.com/sachin-banjara/abc-store-sales-data
+- Coffee Shop Sales Data: https://github.com/sachin-banjara/coffee-shop-sales-data
+- Hospital Emergency Room Data: https://github.com/sachin-banjara/hospital-emergency-room-data
 
 
 ## Built with
@@ -43,10 +43,10 @@ assets/
   og-image.png
   Sachin_Banjara_Resume.pdf
   dashboards/
-    abc-store.webp
-    hospital-er.webp
-    coffee-shop.webp
-    dominos-pizza
+    dominos-pizza-dashboard-pizza
+    abc-store-dashboard.webp
+    coffee-shop-dashboard.webp
+    hospital-er-dashboard.webp
 
 ```
 
