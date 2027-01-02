@@ -2475,6 +2475,34 @@
       .js .reveal { transform:none }
       .tilt3d, .card-hover:hover { transform:none !important }
     }
+    /* buttons and menu links respond to mouse and tap, like the cards */
+    #nav-links .nav-link, #mobile-menu a, a[download], #f-submit { transition:transform .15s ease-out, box-shadow .25s, background-color .2s, color .2s, filter .2s }
+    #nav-links .nav-link { display:inline-block }
+    @media (hover:hover) and (pointer:fine) {
+      #nav-links .nav-link:hover, a[download]:hover, #f-submit:hover { transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px); box-shadow:0 10px 20px -10px rgb(var(--brand) / .6) }
+      #nav-links .nav-link:hover { background-color:rgb(var(--brandsoft)) }
+    }
+    #nav-links .nav-link:active, #mobile-menu a:active, a[download]:active, #f-submit:active { transform:perspective(500px) rotateX(14deg) scale(.95) }
+    #mobile-menu a:active { background-color:rgb(var(--brandsoft)) }
+    #mobile-menu:not(.hidden) li, #mobile-menu:not(.hidden) > a { animation:menu3d .35s ease-out backwards }
+    #mobile-menu li:nth-child(2) { animation-delay:.04s !important }
+    #mobile-menu li:nth-child(3) { animation-delay:.08s !important }
+    #mobile-menu li:nth-child(4) { animation-delay:.12s !important }
+    #mobile-menu li:nth-child(5) { animation-delay:.16s !important }
+    #mobile-menu:not(.hidden) > a { animation-delay:.2s }
+    @keyframes menu3d { from { opacity:0; transform:perspective(600px) rotateX(-60deg) translateY(-8px) } }
+
+    /* contact details card */
+    #contact-social { grid-template-columns:repeat(3, minmax(0, 1fr)) }
+    #contact-social a { padding-inline:.5rem; white-space:nowrap }
+    @media (max-width:479px) { #contact-social a { flex-direction:column; gap:.35rem; font-size:.75rem } }
+    @media (max-width:639px) {
+      #contact ul .flex-wrap { flex-direction:column; align-items:stretch; gap:.75rem }
+      #contact ul svg.h-5 { flex-shrink:0 }
+      #email-text { font-size:min(.875rem, 3.75vw); min-width:0; word-break:normal; overflow-wrap:anywhere }
+      #copy-email { justify-content:center; min-height:2.5rem }
+      #contact-direct { padding:1.25rem }
+    }
   </style>
 
   <style>
@@ -3352,7 +3380,7 @@
 
         <!-- Direct details -->
         <div class="reveal space-y-4">
-          <div class="card p-6">
+          <div id="contact-direct" class="card card-hover p-6">
             <ul class="space-y-4 text-sm">
               <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <span class="flex min-w-0 items-center gap-3"><svg class="h-5 w-5 shrink-0 text-brand"
@@ -3372,7 +3400,7 @@
                 </svg><span class="font-medium">Jaipur, Rajasthan</span></li>
             </ul>
           </div>
-          <div class="grid grid-cols-2 gap-3">
+          <div id="contact-social" class="grid grid-cols-2 gap-3">
             <a href="https://www.linkedin.com/in/sachin-banjara/" target="_blank" rel="noopener noreferrer"
               class="card card-hover flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold"><svg
                 class="h-4 w-4 text-brand" aria-hidden="true">
@@ -3530,7 +3558,7 @@
         setMenu(menu.classList.contains('hidden'));
       });
       $$('#mobile-menu a').forEach(function (a) {
-        a.addEventListener('click', function () { setMenu(false); });
+        a.addEventListener('click', function () { setTimeout(function () { setMenu(false); }, 180); });
       });
 
       /* ---------- Typing effect ---------- */
@@ -4019,6 +4047,7 @@
       if (fine && !reduce) {
         Array.prototype.forEach.call(document.querySelectorAll('.card-hover'), function (c) { tilt(c, c, 7); });
         tilt(photo.parentNode, photo, 18);
+        Array.prototype.forEach.call(document.querySelectorAll('#nav-links .nav-link, a[download], #f-submit'), function (c) { tilt(c, c, 14); });
       }
 
       /* Hero scene: scattered data points organise into a globe, a bar chart ring and a data stream */
