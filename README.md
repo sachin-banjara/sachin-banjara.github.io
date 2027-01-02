@@ -10,6 +10,7 @@ A fast, single-page portfolio that presents my experience, skills, projects and 
 
 - Sections: Hero, Impact Stats, About, Experience, Skills, Data Cleaning demo, Projects, Education, Contact
 - Light mode by default, with a light/dark (Press D) toggle that remembers the visitor's choice
+- Interactive 3D data animation in the hero section
 - Fully responsive (mobile, tablet, desktop)
 - Dashboard previews for each project
 - Working contact form with validation (name, email and message are required; message is 10 to 1000 characters)
@@ -43,7 +44,7 @@ assets/
   og-image.png
   Sachin_Banjara_Resume.pdf
   dashboards/
-    dominos-pizza-dashboard-pizza
+    dominos-pizza-dashboard.webp
     abc-store-dashboard.webp
     coffee-shop-dashboard.webp
     hospital-er-dashboard.webp
